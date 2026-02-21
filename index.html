@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>معايدة</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6f0, #fff);
+            font-family: Tahoma;
+            direction: rtl;
+        }
+
+        /* الصندوق */
+        .box {
+            width: 200px;
+            height: 200px;
+            background: #ff4f87;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: 0.4s;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+        }
+
+        /* المفاجأة */
+        .surprise {
+            position: absolute;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: 0.6s;
+        }
+
+        .surprise.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .rose {
+            font-size: 70px;
+        }
+
+        .msg {
+            font-size: 26px;
+            color: #e91e63;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box" onclick="openGift()">
+        اضغط هنا 🎁
+    </div>
+
+    <div class="surprise" id="surprise">
+        <div class="rose">🌹</div>
+        <div class="msg"> بحبك يما </div>
+    </div>
+
+    <script>
+
+        function openGift() {
+            document.querySelector(".box").style.display = "none";
+            document.getElementById("surprise").classList.add("show");
+        }
+
+    </script>
+
+</body>
+
+</html>
